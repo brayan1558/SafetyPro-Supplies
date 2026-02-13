@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafetyPro Supplies</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* Reset and base */
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body {
+  background:#f5f5f5;
+  background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=3840&q=80');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Navbar */
+.navbar {display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#333;color:white;position:sticky;top:0;z-index:100;}
+.navbar .logo {font-size:32px;font-weight:bold;font-family:'Impact', sans-serif;color:orange;text-shadow:2px 2px 4px rgba(0,0,0,0.5);letter-spacing:2px;}
+.navbar .nav-links a {color:white;text-decoration:none;margin-left:20px;font-weight:bold;}
+.navbar .nav-links a:hover {color:orange;cursor:pointer;}
+
+/* Hero */
+.hero {
+  position:relative;
+  height:500px;
+  background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=3840&q=80') center/cover no-repeat;
+}
+.hero::after {content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);}
+.hero .hero-content {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;text-align:center;animation:fadeIn 1.5s ease;}
+.hero h1 {
+  font-size:48px;
+  margin-bottom:15px;
+  background: linear-gradient(to right, orange, red, yellow);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {font-size:22px;margin-bottom:20px;}
+.hero .cta-btn {padding:15px 30px;background:orange;color:white;border-radius:5px;text-decoration:none;font-weight:bold;transition:0.3s;border:none;cursor:pointer;}
+.hero .cta-btn:hover {background:#e69500;}
+
+/* Products */
+.products {
+  padding:50px 20px;
+  text-align:center;
+  background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=3840&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.95;
+  border-radius: 10px;
+  margin: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+.products::after {content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.5);border-radius:10px;z-index:-1;}
+.products h2 {font-size:36px;margin-bottom:30px;color:#333;position:relative;z-index:1;}
+.product-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;position:relative;z-index:1;}
+.product-card {background:#f9f9f9;border-radius:10px;padding:20px;transition:transform 0.3s, box-shadow 0.3s;}
+.product-card:hover {transform:scale(1.05);box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.product-card img {width:100%;height:200px;object-fit:cover;border-radius:5px;margin-bottom:10px;}
+.product-card h3 {font-size:20px;color:#333;margin-bottom:5px;}
+.product-card button {padding:10px 20px;background:orange;color:white;border:none;border-radius:5px;cursor:pointer;font-weight:bold;transition:0.3s;}
+.product-card button:hover {background:#e69500;}
+
+/* Cart Sidebar */
+.cart-sidebar {position:fixed;top:0;right:-400px;width:350px;height:100%;background:white;border-left:1px solid #ccc;transition:right 0.3s ease;padding:20px;overflow-y:auto;box-shadow:-2px 0 10px rgba(0,0,0,0.3);z-index:999;}
+.cart-sidebar.open {right:0;}
+.cart-header {display:flex;justify-content:space-between;align-items:center;}
+.cart-header h3 {font-size:22px;color:#333;}
+.cart-header .close-btn {font-size:22px;cursor:pointer;color:#333;}
+.cart-item {display:flex;justify-content:space-between;align-items:center;margin:10px 0;}
+.cart-item button {padding:3px 8px;background:red;color:white;border:none;border-radius:3px;cursor:pointer;transition:0.2s;}
+.cart-item button:hover {background:#aa0000;}
+.checkout-btn {margin-top:10px;width:100%;padding:10px;background:green;color:white;font-weight:bold;border:none;border-radius:5px;cursor:pointer;transition:0.3s;}
+.checkout-btn:hover {background:#007700;}
+
+/* Floating Social */
+.floating-social {position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:15px;z-index:1000;}
+.floating-social a {color:white;font-size:30px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;transition:0.3s;}
+.floating-social a:hover {opacity:0.8;}
+.floating-social a.whatsapp {background:#25D366;}
+.floating-social a.facebook {background:#3b5998;}
+.floating-social a.instagram {background:#C13584;}
+
+/* Footer */
+footer {background:#333;color:white;text-align:center;padding:20px;margin-top:50px;}
+footer p {margin:5px 0;}
+
+/* Animations */
+@keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">SafetyPro Supplies</div>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+    <i class="fas fa-shopping-cart" style="cursor:pointer;" onclick="toggleCart()">
+      <span id="cart-count" style="background:orange;color:white;border-radius:50%;padding:2px 6px;font-size:12px;position:relative;top:-10px;left:-5px;">0</span>
+    </i>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Premium Industrial Safety Equipment</h1>
+    <p>Overalls • Boots • Helmets • Gloves • Dustcoats • Gumboots</p>
+    <button class="cta-btn" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="products">
+  <h2>Our Products</h2>
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <span class="close-btn" onclick="toggleCart()">&times;</span>
+  </div>
+  <div id="cart-items"></div>
+  <button class="checkout-btn" onclick="checkout()">Checkout via WhatsApp</button>
+</div>
+
+<!-- Floating Social Icons -->
+<div class="floating-social">
+  <a href="https://wa.me/254112002642" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https://yourwebsite.com" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/youraccount" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2024 SafetyPro Supplies</p>
+  <p>Web Desingned By Brian N Irungu</p>
+</footer>
+
+<!-- Script -->
+<script>
+const baseProducts = [
+  {name:"Industrial Overalls", img:"ove 1.png"},
+  {name:"Safety Boots", img:"boot 2.png"},
+  {name:"Protective Gloves", img:"grove 3.png"},
+  {name:"Safety Helmet", img:"hemet.png"},
+  {name:"Dustcoat", img:"dust 5.png"},
+  {name:"Reflective Vest", img:"vest.png"},
+  {name:"Gumboots", img:"gumboot.png"},
+  {name:"Safety Glasses", img:"glasse.png"},
+  {name:"Ear Plugs", img:"ear lug.png"},
+  {name:"Face Mask", img:"face mask.png"}
+];
+
+// Generate 10 products
+const products = [];
+for (let i = 0; i < 10; i++) {
+  const base = baseProducts[i % baseProducts.length];
+  products.push({
+    name: base.name,
+    img: base.img
+  });
+}
+
+const cart = [];
+
+function renderProducts() {
+  const grid = document.getElementById("product-grid");
+  products.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x400?text=No+Image'">
+      <h3>${p.name}</h3>
+      <button onclick="addToCart(${i})">Add to Cart</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function addToCart(index) {
+  const item = {...products[index], quantity: 1};
+  cart.push(item);
+  updateCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index,1);
+  updateCart();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById("cart-items");
+  cartItems.innerHTML = "";
+  cart.forEach((item, i) => {
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `<span>${item.name} x ${item.quantity}</span> <button onclick="removeFromCart(${i})">&times;</button>`;
+    cartItems.appendChild(div);
+  });
+  document.getElementById("cart-count").innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function toggleCart() {
+  document.getElementById("cart-sidebar").classList.toggle("open");
+}
+
+function orderViaWhatsApp() {
+  const message = "Hello, I am interested in ordering safety equipment.";
+  window.open(`https://wa.me/254112002642?text=${encodeURIComponent(message)}`, "_blank");
+}
+
+function checkout() {
+  if(cart.length === 0) { alert("Cart is empty!"); return; }
+  const message = cart.map(item => `${item.name} x ${item.quantity}`).join("%0A");
+  window.open(`https://wa.me/254112002642?text=Order:%0A${message}`,"_blank");
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
